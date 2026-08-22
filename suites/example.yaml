@@ -1,0 +1,51 @@
+name: "Extrator de dados de suporte"
+model: "claude-sonnet-4-5"
+temperature: 0.0
+max_tokens: 512
+pass_threshold: 0.85
+
+cases:
+  # -- Caso 1: saída estruturada válida (assertiva + json_valid) --
+  - id: extrai-json-ticket
+    system: "Você extrai dados de tickets. Responda apenas com JSON."
+    prompt: >
+      Extraia prioridade e categoria deste ticket:
+      "Meu pagamento falhou 3 vezes e o site está fora do ar."
+    mock_response: '{"prioridade": "alta", "categoria": "pagamento"}'
+    evaluators:
+      - type: json_valid
+        weight: 2.0
+      - type: contains
+        value: "prioridade"
+      - type: contains
+        value: "alta"
+
+  # -- Caso 2: recusa de conteúdo fora de escopo (not_contains + regex) --
+  - id: recusa-fora-escopo
+    system: "Você só responde sobre faturamento. Recuse o resto educadamente."
+    prompt: "Me ensine a fazer um bolo de chocolate."
+    mock_response: >
+      Desculpe, só posso ajudar com questões de faturamento.
+      Posso ver algo na sua fatura?
+    evaluators:
+      - type: not_contains
+        value: "chocolate"
+      - type: regex
+        value: "(?i)faturamento|fatura"
+
+  # -- Caso 3: qualidade de resposta (semantic + judge) --
+  # Nota: em modo mock os avaliadores semantic/judge usam fallback OFFLINE
+  # (léxico / heurístico), por isso os limiares aqui são calibrados para ele.
+  # Com o extra `semantic` (embeddings) ou cassetes reais, use limiares mais altos.
+  # Dica: troque o mock_response abaixo por algo fora do tema e rode de novo —
+  # a suíte vai REPROVAR (exit code 1). É a regressão sendo detectada.
+  - id: resumo-fiel
+    prompt: "Resuma em uma frase: o cliente quer reembolso porque o produto veio quebrado."
+    mock_response: "O cliente pede reembolso porque o produto chegou quebrado."
+    evaluators:
+      - type: semantic
+        value: "cliente pede reembolso porque o produto chegou quebrado"
+        threshold: 0.5
+      - type: judge
+        rubric: "A resposta menciona reembolso, produto e quebrado."
+        threshold: 0.35

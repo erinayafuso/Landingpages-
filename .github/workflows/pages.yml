@@ -1,0 +1,52 @@
+name: Publish Report
+
+# Publica o relatório HTML no GitHub Pages a cada push na main.
+# Assim o report vira um LINK PÚBLICO que você manda para recrutadores.
+
+on:
+  push:
+    branches: [main]
+
+# Permissões mínimas necessárias para o deploy no Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Gerar relatório
+        # `|| true` garante que o site seja publicado mesmo se a suíte reprovar,
+        # pois queremos sempre mostrar o resultado (verde OU vermelho).
+        run: |
+          mkdir -p site
+          prg run suites/example.yaml --mode mock --html site/index.html || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

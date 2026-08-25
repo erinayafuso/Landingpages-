@@ -1,0 +1,6 @@
+streamlit
+pydantic
+pydantic-settings
+pyyaml
+rich
+typer

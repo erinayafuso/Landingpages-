@@ -1,0 +1,8 @@
+# Paleta da marca Miyabi (雅)
+[theme]
+base = "light"
+primaryColor = "#C5A059"            # kin — dourado, ações
+backgroundColor = "#F9F8F6"         # washi — fundo
+secondaryBackgroundColor = "#EBE7E0" # kumo — cards/painéis
+textColor = "#1A1918"               # sumi — tinta
+font = "serif"

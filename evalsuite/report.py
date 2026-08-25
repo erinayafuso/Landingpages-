@@ -77,22 +77,31 @@ def render_html(report: SuiteReport, out_path: str | Path) -> Path:
     document = f"""<!doctype html>
 <html lang="pt-br"><head><meta charset="utf-8">
 <title>Prompt Regression Guard — {html.escape(report.suite_name)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-  body {{ font-family: -apple-system, system-ui, sans-serif; margin: 2rem; color: #1a1a1a; }}
-  h1 {{ font-size: 1.4rem; }}
-  .summary {{ padding: 1rem; border-radius: 8px; background: #f5f5f7; margin-bottom: 1.5rem; }}
-  .badge {{ padding: .15rem .5rem; border-radius: 6px; font-size: .8rem; font-weight: 700; color: #fff; }}
-  .badge.pass, .summary .pass {{ background: #16a34a; }}
-  .badge.fail, .summary .fail {{ background: #dc2626; }}
-  .summary .pass, .summary .fail {{ padding: .15rem .6rem; border-radius: 6px; color:#fff; }}
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap');
+  body {{ font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; margin: 2.5rem auto; max-width: 900px; padding: 0 1.5rem; color: #1A1918; background: #F9F8F6; }}
+  .mark {{ font-family: 'Shippori Mincho', serif; font-size: 2.6rem; font-weight: 700; line-height: 1; }}
+  .name {{ font-family: 'Shippori Mincho', serif; letter-spacing: .4rem; text-transform: uppercase; color: #5C6B57; font-size: .85rem; }}
+  .rule {{ width: 56px; height: 2px; background: #C5A059; margin: .8rem 0 1.4rem; }}
+  h1 {{ font-family: 'Shippori Mincho', serif; font-size: 1.3rem; font-weight: 500; margin: .2rem 0; }}
+  .summary {{ padding: 1.1rem 1.25rem; border-radius: 6px; background: #EBE7E0; margin-bottom: 1.6rem; }}
+  .badge {{ padding: .15rem .55rem; border-radius: 4px; font-size: .8rem; font-weight: 700; color: #F9F8F6; }}
+  .badge.pass, .summary .pass {{ background: #5C6B57; }}
+  .badge.fail, .summary .fail {{ background: #9b4a3b; }}
+  .summary .pass, .summary .fail {{ padding: .15rem .6rem; border-radius: 4px; color:#F9F8F6; font-family: 'Shippori Mincho', serif; }}
   table {{ border-collapse: collapse; width: 100%; }}
-  th, td {{ text-align: left; padding: .6rem; border-bottom: 1px solid #e5e5e5; vertical-align: top; }}
+  th {{ font-family: 'Shippori Mincho', serif; font-weight: 500; color: #5C6B57; }}
+  th, td {{ text-align: left; padding: .65rem; border-bottom: 1px solid #ddd6ca; vertical-align: top; }}
   .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
-  .id {{ font-weight: 600; }}
+  .id {{ font-weight: 500; }}
   ul {{ margin: .2rem 0; padding-left: 1.1rem; }}
-  code {{ background: #eee; padding: 0 .25rem; border-radius: 4px; }}
-  .err {{ color: #dc2626; }}
+  code {{ background: #EBE7E0; padding: 0 .3rem; border-radius: 3px; color: #5C6B57; }}
+  .err {{ color: #9b4a3b; }}
 </style></head><body>
+<div class="mark">雅</div>
+<div class="name">Miyabi</div>
+<div class="rule"></div>
 <h1>Prompt Regression Guard</h1>
 <div class="summary">
   <p><strong>Suíte:</strong> {html.escape(report.suite_name)} ·

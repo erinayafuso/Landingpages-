@@ -7,6 +7,8 @@
 
 📊 **[Ver relatório de evals ao vivo](https://erinayafuso.github.io/prompt-regression-guard/)**
 
+🌸 **[Testar o app interativo](https://prompt-regression-guard.streamlit.app/)**
+
 Framework de **avaliação (evals) e detecção de regressão** para prompts que rodam
 na Anthropic API. Roda como uma suíte de testes: define casos, aplica avaliadores,
 mede qualidade + custo em tokens e **quebra o CI (exit code ≠ 0) quando o prompt
